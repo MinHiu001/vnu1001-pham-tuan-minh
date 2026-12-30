@@ -1,0 +1,17 @@
+# Dependencies & build output
+node_modules/
+dist/
+shots/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Editor & OS metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

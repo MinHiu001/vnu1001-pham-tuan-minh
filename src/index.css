@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+/* Lenis smooth scroll base rules */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------
+   Lab Fluorescence — Neon Chemistry + Frosted Blur Glassmorphism
+   Deep Lab Obsidian (#050914), luminous frosted glass surfaces,
+   primary Electric Cyan (#22D3EE) + secondary Bio-Emerald (#10B981).
+   WCAG AA+ contrast (>= 7:1 primary ink, >= 5:1 secondary ink).
+   ------------------------------------------------------------------ */
+@theme {
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  /* Deep obsidian & glass surfaces */
+  --color-obsidian: #050914;
+  --color-obsidian-2: #081022;
+  --color-obsidian-3: #0d1930;
+  --color-glass: rgba(11, 21, 38, 0.64);
+  --color-glass-strong: rgba(10, 19, 36, 0.84);
+
+  /* High-contrast readable inks on dark glass */
+  --color-ink: #eef7fb;
+  --color-ink-2: #b4cad8;
+  --color-muted: #7d9ab0;
+  --color-hairline: rgba(125, 211, 252, 0.16);
+  --color-hairline-strong: rgba(34, 211, 238, 0.34);
+
+  /* Lab Fluorescence Neon accents (CFP Cyan + GFP Bio-Emerald) */
+  --color-cyan: #22d3ee;
+  --color-cyan-bright: #67e8f9;
+  --color-cyan-deep: #0891b2;
+  --color-emerald: #10b981;
+  --color-emerald-bright: #34d399;
+  --color-emerald-soft: rgba(16, 185, 129, 0.14);
+  --color-cyan-soft: rgba(34, 211, 238, 0.12);
+
+  /* Fluid type scale */
+  --text-hero: clamp(2.5rem, 6.4vw, 5.75rem);
+  --text-hero--line-height: 1.02;
+  --text-hero--letter-spacing: -0.025em;
+
+  --text-display: clamp(1.75rem, 3.6vw, 3.25rem);
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.02em;
+
+  --text-lead: clamp(1.125rem, 1.55vw, 1.4375rem);
+  --text-lead--line-height: 1.5;
+  --text-lead--letter-spacing: -0.01em;
+
+  --text-body: clamp(0.9375rem, 1.02vw, 1.03125rem);
+  --text-body--line-height: 1.68;
+  --text-body--letter-spacing: -0.006em;
+
+  --text-label: 0.6875rem;
+  --text-label--line-height: 1.3;
+  --text-label--letter-spacing: 0.14em;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    background: var(--color-obsidian);
+    color: var(--color-ink);
+    color-scheme: dark;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-obsidian);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-cyan);
+    color: var(--color-obsidian);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@layer utilities {
+  .h-screen-s {
+    height: 100svh;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Frosted chemistry glass surfaces */
+  .glass-panel {
+    background: linear-gradient(
+      145deg,
+      rgba(15, 29, 52, 0.72) 0%,
+      rgba(8, 16, 32, 0.62) 100%
+    );
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(103, 232, 249, 0.18);
+    box-shadow:
+      0 20px 60px -30px rgba(0, 0, 0, 0.75),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-card {
+    background: linear-gradient(
+      155deg,
+      rgba(14, 27, 48, 0.7) 0%,
+      rgba(8, 15, 30, 0.56) 100%
+    );
+    backdrop-filter: blur(14px) saturate(135%);
+    -webkit-backdrop-filter: blur(14px) saturate(135%);
+    border: 1px solid rgba(103, 232, 249, 0.16);
+    box-shadow:
+      0 14px 40px -24px rgba(0, 0, 0, 0.7),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+  }
+
+  .glass-accent {
+    background: linear-gradient(
+      145deg,
+      rgba(12, 46, 58, 0.55) 0%,
+      rgba(9, 34, 40, 0.48) 100%
+    );
+    backdrop-filter: blur(18px) saturate(145%);
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+    border: 1px solid rgba(34, 211, 238, 0.34);
+    box-shadow:
+      0 0 38px -18px rgba(34, 211, 238, 0.42),
+      inset 0 1px 0 0 rgba(103, 232, 249, 0.18);
+  }
+
+  .neon-cta {
+    background: linear-gradient(135deg, #22d3ee 0%, #10b981 100%);
+    color: #041019;
+    box-shadow: 0 0 26px -6px rgba(34, 211, 238, 0.58);
+  }
+  .neon-cta:hover {
+    filter: brightness(1.08);
+    box-shadow: 0 0 34px -4px rgba(34, 211, 238, 0.75);
+  }
+
+  /* Scientific instrument corner brackets in fluorescent cyan */
+  .brackets {
+    background:
+      linear-gradient(currentColor, currentColor) top left / 14px 1px,
+      linear-gradient(currentColor, currentColor) top left / 1px 14px,
+      linear-gradient(currentColor, currentColor) top right / 14px 1px,
+      linear-gradient(currentColor, currentColor) top right / 1px 14px,
+      linear-gradient(currentColor, currentColor) bottom left / 14px 1px,
+      linear-gradient(currentColor, currentColor) bottom left / 1px 14px,
+      linear-gradient(currentColor, currentColor) bottom right / 14px 1px,
+      linear-gradient(currentColor, currentColor) bottom right / 1px 14px;
+    background-repeat: no-repeat;
+  }
+
+  /* Subtle dark laboratory spectroscopy grid */
+  .lab-grid {
+    background-image:
+      linear-gradient(to right, rgba(34, 211, 238, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(34, 211, 238, 0.055) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* Ambient blurred fluorescence glow backdrop */
+  .fluor-backdrop {
+    background:
+      radial-gradient(48% 42% at 18% 18%, rgba(34, 211, 238, 0.16), transparent 70%),
+      radial-gradient(44% 46% at 84% 26%, rgba(16, 185, 129, 0.14), transparent 72%),
+      radial-gradient(50% 45% at 52% 88%, rgba(8, 145, 178, 0.14), transparent 72%),
+      #050914;
+  }
+
+  .serif-emphasis {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 500;
+    background: linear-gradient(110deg, #67e8f9 0%, #34d399 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Visible without JavaScript; only hidden once .js is set in <head> */
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    transition:
+      opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: calc(var(--i, 0) * 65ms);
+  }
+
+  .js [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes leg-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
